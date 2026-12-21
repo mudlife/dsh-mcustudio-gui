@@ -1,0 +1,59 @@
+{
+  "name": "dsh-mcustudio-gui",
+  "version": "0.109.0",
+  "description": "McuStudio workbench for DeepSeek Harness: a sidebar panel showing a .mcustudio project's peripheral tree, pin matrix and clock tree, with generate, build and flash entry points.",
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "dsh-plugin",
+    "dsh",
+    "mcustudio",
+    "embedded",
+    "workbench",
+    "peripherals",
+    "pins",
+    "clock"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mudlife/dsh-mcustudio-gui.git"
+  },
+  "homepage": "https://github.com/mudlife/dsh-mcustudio-gui#readme",
+  "bugs": {
+    "url": "https://github.com/mudlife/dsh-mcustudio-gui/issues"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "bridge.config.json",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE",
+    "THIRD-PARTY-NOTICES.md",
+    "icon.svg",
+    "icon-180.png"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-layout",
+        "@deepseek-ai/dsh-client-ui-sidebar",
+        "@deepseek-ai/dsh-client-ui-sidebar-right"
+      ]
+    }
+  }
+}

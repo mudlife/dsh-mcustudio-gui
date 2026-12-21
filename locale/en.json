@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "McuStudio workbench",
+    "description": "Adds a McuStudio entry to the sidebar and a central workbench panel for a chip project's peripheral, pin, and clock configuration.",
+    "detail": "docs/DETAIL.md"
+  }
+}

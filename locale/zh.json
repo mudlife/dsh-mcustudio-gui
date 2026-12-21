@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "McuStudio 工作台",
+    "description": "在侧栏新增 McuStudio 入口，并在中央区域提供芯片工程的外设、引脚与时钟配置工作台。",
+    "detail": "docs/DETAIL.md"
+  }
+}

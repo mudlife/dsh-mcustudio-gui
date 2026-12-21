@@ -1,0 +1,8 @@
+{
+  "pointerPath": "",
+  "bridgeModule": "",
+  "extensionRoot": "",
+  "mcpServer": "",
+  "authMode": "compat",
+  "_comment": "首次使用请填 pointerPath（一行 .mcustudio 路径）与 bridgeModule（扩展 dist/mcstudio-bridge.cjs 绝对路径）；也可用环境变量覆盖：MCUSTUDIO_POINTER、MCUSTUDIO_BRIDGE（或 MCUSTUDIO_ROOT 推导 bridge/mcp）"
+}
