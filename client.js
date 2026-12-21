@@ -37,7 +37,7 @@ window.__ModuleLoader__.load({
     : undefined
     const API = '/mcustudio/api/v3'
     /** 构建戳：build-client.mjs 在拼接时替换为真实时间，用于确认页面跑的是哪一版 */
-    const MS_CLIENT_BUILD = '20261211T085547'
+    const MS_CLIENT_BUILD = '20261221T093312'
 /** 滚轮缩放全局节流（跨实例共享）：避免多个监听器/脉冲叠加造成跳变 */
 let __msWheelZoomAt = 0
 
@@ -1895,6 +1895,13 @@ let __msWheelZoomAt = 0
 .mcustudio-gui .ms-wave-split:hover { background:rgba(74,126,216,.35); }
 .mcustudio-gui .ms-wave-raw-head { flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; padding:3px 8px; font-size:10px; color:var(--dsw-alias-label-secondary); border-bottom:1px solid var(--dsw-alias-border-l1); }
 .mcustudio-gui .ms-wave-raw-body { flex:1 1 auto; min-height:0; overflow:auto; padding:2px 0; }
+.mcustudio-gui .ms-internal { position:absolute; left:12px; right:12px; bottom:12px; display:flex; flex-wrap:wrap; justify-content:center; gap:4px; max-height:96px; overflow:auto; }
+.mcustudio-gui .ms-internal[title] { padding-top:4px; }
+.mcustudio-gui .ms-pin-i { flex:0 0 auto; }
+.mcustudio-gui .ms-pin-i .ms-pl { min-width:0; height:18px; padding:0 5px; font-size:9px; gap:4px; }
+.mcustudio-gui .ms-pin-i .ms-pl .n { font-size:9px; }
+.mcustudio-gui .ms-pin-i .ms-af { font-size:8px; padding:2px 4px; max-width:56px; }
+.mcustudio-gui .ms-qfp .ms-body { padding:0; box-sizing:border-box; overflow:hidden; }
 `
 // @part 04-widgets.js — 由 build-client.mjs 拼接；改这里，不要手改 client.js
 
@@ -2365,9 +2372,10 @@ let __msWheelZoomAt = 0
 
       // 按模板 pins 的 dir 分边：left/right/up/down（up=上排，down=下排）
       const sideOf = function (d) {
+        if (d === 'internal') return 'internal'
         return d === 'up' ? 'top' : d === 'down' ? 'bottom' : d === 'right' ? 'right' : 'left'
       }
-      const sidePins = { left: [], bottom: [], right: [], top: [] }
+      const sidePins = { left: [], bottom: [], right: [], top: [], internal: [] }
       ;(matrix.pins || []).forEach(function (p) {
         sidePins[sideOf(p.dir)].push(p)
       })
@@ -2375,12 +2383,14 @@ let __msWheelZoomAt = 0
       sidePins.bottom.sort(function (a, b) { return (a.packagePin || 0) - (b.packagePin || 0) })
       sidePins.right.sort(function (a, b) { return (b.packagePin || 0) - (a.packagePin || 0) })
       sidePins.top.sort(function (a, b) { return (b.packagePin || 0) - (a.packagePin || 0) })
+      sidePins.internal.sort(function (a, b) { return (a.packagePin || 0) - (b.packagePin || 0) })
       const seq = sidePins
       const CELL = 24
       const VERT_LEN = Math.max(360, Math.max(seq.left.length, seq.right.length) * CELL)
       const SIDE_LEN = Math.max(360, Math.max(seq.top.length, seq.bottom.length) * CELL)
       const QFW = SIDE_LEN + 340
-      const QFH = VERT_LEN + 90
+      // 上/下排引脚是竖排的（高约 80px），要额外留空间，否则会压到体/底部工具栏
+      const QFH = VERT_LEN + 220
       designRef.current = { w: QFW, h: QFH }
 
       const pinRow = function (p, side) {
@@ -2602,7 +2612,10 @@ let __msWheelZoomAt = 0
                     edge('left', { height: VERT_LEN + 'px' }),
                     h(
                       'div',
-                      { className: 'ms-body' },
+                      {
+                        className: 'ms-body',
+                        style: { width: SIDE_LEN + 'px', height: VERT_LEN + 'px', flex: '0 0 ' + SIDE_LEN + 'px' }
+                      },
                       h('span', { className: 'ms-pin1', title: 'Pin 1' }),
                       h('div', { className: 'ms-brand' }, 'McuStudio'),
                       h('div', { className: 'ms-cname' }, matrix.project ? matrix.project.chip : ''),
